@@ -1,4 +1,7 @@
 * text=auto
+LICENSE text eol=lf
+NOTICE text eol=lf
+Apache-2.0.txt text eol=lf
 gradlew text eol=lf
 gradlew.bat text eol=crlf
 *.jar binary
