@@ -42,7 +42,7 @@ tasks.compileJava {
 
 tasks.jar {
     duplicatesStrategy = DuplicatesStrategy.FAIL
-    from("LICENSE", "NOTICE", "Apache-2.0.txt") { into("META-INF") }
+    from(listOf("LICENSE", "NOTICE", "Apache-2.0.txt")) { into("META-INF") }
     from({ zipTree(stdlib.singleFile) }) {
         exclude("META-INF/MANIFEST.MF", "META-INF/versions/**/module-info.class", "module-info.class")
     }
