@@ -36,11 +36,13 @@ dependencies {
 
 // javac needs the compiled Kotlin provider when it checks the module descriptor.
 tasks.compileJava {
-    options.compilerArgs.addAll(listOf("--patch-module", "botwithus.skeleton=${tasks.compileKotlin.get().destinationDirectory.get().asFile}"))
+    val classes = tasks.compileKotlin.flatMap { it.destinationDirectory }
+    options.compilerArgs.addAll(listOf("--patch-module", "botwithus.skeleton=${classes.get().asFile}"))
 }
 
 tasks.jar {
     duplicatesStrategy = DuplicatesStrategy.FAIL
+    from("LICENSE", "NOTICE", "Apache-2.0.txt") { into("META-INF") }
     from({ zipTree(stdlib.singleFile) }) {
         exclude("META-INF/MANIFEST.MF", "META-INF/versions/**/module-info.class", "module-info.class")
     }
@@ -52,5 +54,5 @@ tasks.test {
     inputs.files(host)
     inputs.file(tasks.jar.flatMap { it.archiveFile })
     systemProperty("script.jar", tasks.jar.get().archiveFile.get().asFile)
-    systemProperty("host.path", host.asPath)
+    doFirst { systemProperty("host.path", host.asPath) }
 }

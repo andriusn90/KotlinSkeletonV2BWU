@@ -1,0 +1,17 @@
+BwuV2ScriptKotlinSkeleton
+Distributed under the GNU General Public License version 3. See LICENSE.
+
+Based on the public scripting conventions of BotWithUs/BWUJavaScriptingFramework,
+BotWithUs/BwuV2ScriptSkeleton and BotWithUs/BwuScriptKotlinSkeleton.
+This is an independent example. The BotWithUs API and ImGui are host libraries.
+
+Kotlin standard library 2.4.20
+Copyright 2010-2024 JetBrains s.r.o and respective authors and developers.
+The script JAR includes the Kotlin runtime without its original module
+descriptor and manifest. See https://github.com/JetBrains/kotlin.
+
+The Gradle wrapper in the source distribution is from Gradle 9.5.1.
+Copyright the original authors. See https://github.com/gradle/gradle.
+
+The Kotlin standard library and Gradle wrapper are distributed under the
+Apache License, Version 2.0. See Apache-2.0.txt.
